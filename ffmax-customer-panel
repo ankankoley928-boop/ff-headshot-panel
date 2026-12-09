@@ -1,1 +1,42 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF MAX Customer Panel</title>
+<style>
+body {
+  background: #101522;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px;
+}
+.panel {
+  background: #202b40;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 350px;
+  margin: auto;
+}
+h1 { color: #ffb300; }
+button {
+  background: #ffb300;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>FF MAX PANEL</h1>
+<p>Customer Dashboard</p>
+<p>Welcome to FF MAX</p>
+<button>Enter Panel</button>
+</div>
+</body>
+</html>
+
