@@ -3,40 +3,54 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FF MAX Customer Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF MAX Panel Login</title>
 <style>
 body {
   background: #101522;
   color: white;
   font-family: Arial;
-  text-align: center;
-  padding: 25px;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
 }
 .panel {
   background: #202b40;
-  padding: 25px;
+  padding: 30px;
   border-radius: 15px;
-  max-width: 350px;
-  margin: auto;
+  width: 280px;
+  text-align: center;
 }
-h1 { color: #ffb300; }
+h2 { color: orange; }
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 0;
+  border-radius: 7px;
+}
 button {
-  background: #ffb300;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 8px;
+  width: 100%;
+  padding: 12px;
+  background: orange;
+  border: 0;
+  border-radius: 7px;
   font-weight: bold;
 }
 </style>
 </head>
 <body>
 <div class="panel">
-<h1>FF MAX PANEL</h1>
-<p>Customer Dashboard</p>
-<p>Welcome to FF MAX</p>
-<button>Enter Panel</button>
+<h2>FF MAX PANEL</h2>
+<p>Customer Login</p>
+<input type="text" placeholder="Customer ID">
+<input type="password" placeholder="Password">
+<button onclick="alert('Login system is not connected yet!')">
+LOGIN
+</button>
 </div>
 </body>
 </html>
+
 
