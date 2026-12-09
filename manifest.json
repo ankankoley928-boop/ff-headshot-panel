@@ -1,1 +1,20 @@
 manifest.json
+{
+  "name": "FF Gaming Red Panel",
+  "short_name": "FF Panel",
+  "description": "Free Fire Training Guide",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#e51b2b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
