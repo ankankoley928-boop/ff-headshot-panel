@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF Gaming Red Training Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b0d;color:#fff;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#ff1717,#650000);padding:24px 12px;text-align:center;font-size:23px;font-weight:800}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#1d1114}
+nav button,.btn{border:0;border-radius:8px;background:#e51b2b;color:#fff;padding:11px 13px;font-weight:bold;white-space:nowrap}
+main{max-width:680px;margin:auto;padding:14px}
+.page{display:none}.page.active{display:block}
+.card{background:#21171b;border:1px solid #63232e;border-radius:14px;padding:17px;margin:13px 0}
+h2,h3{color:#ff5966}
+input{width:100%;padding:12px;margin:7px 0;border-radius:7px;border:1px solid #83313b;background:#100b0d;color:#fff}
+input[type=range]{padding:0;accent-color:#f22}
+.btn{width:100%;margin-top:10px}
+.small{font-size:13px;color:#bbb}
+#arena{height:260px;position:relative;background:#09090d;border:1px solid #a22;border-radius:12px;overflow:hidden}
+#target{display:none;position:absolute;width:45px;height:45px;border-radius:50%;background:#f22;border:4px solid white}
+.stat{display:inline-block;background:#38151d;padding:12px;border-radius:9px;margin:4px}
+</style>
+</head>
+<body>
+<header>🔥 FF GAMING RED PANEL</header>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('sensitivity')">Sensitivity</button>
+<button onclick="showPage('aim')">Aim Training</button>
+<button onclick="showPage('fire')">Fire Guide</button>
+<button onclick="showPage('register')">Register</button>
+<button onclick="showPage('admin')">Admin Demo</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="card"><h2>WELCOME GAMER 🔥</h2><p>Free Fire fan-made training guide.</p><p class="small">এটি Garena-র অফিসিয়াল অ্যাপ নয় এবং গেমে কোনো পরিবর্তন করে না।</p></div>
+<div class="card"><h3>প্যানেলের ফিচার</h3><p>🎯 Aim Training</p><p>⚙️ Sensitivity Guide</p><p>🔥 Fire Button Guide</p><p>👤 Demo Registration</p></div>
+</section>
+<section id="sensitivity" class="page"><div class="card"><h2>⚙️ Sensitivity Guide</h2><div id="sliders"></div><p class="small">এগুলো নমুনা মান—নিজের আরাম অনুযায়ী অনুশীলনের সময় সমন্বয় করো। এগুলো গেমে নিজে থেকে সেট হয় না।</p><button class="btn" onclick="renderSliders()">Reset sample values</button></div></section>
+<section id="aim" class="page"><div class="card"><h2>🎯 Aim Training</h2><p>লক্ষ্যবস্তুতে ট্যাপ করো।</p><p>Score: <b id="score">0</b> | Time: <b id="time">30</b> sec</p><button class="btn" onclick="startGame()">START PRACTICE</button><div id="arena"><button id="target" aria-label="target" onclick="hitTarget()"></button></div></div></section>
+<section id="fire" class="page"><div class="card"><h2>🔥 Fire Button Guide</h2><p>১. Training Ground-এ অনুশীলন করো।</p><p>২. Controls সেটিংসে নিজের আরামদায়ক button size বেছে নাও।</p><p>৩. পরিবর্তনের পর কিছুক্ষণ practice করো।</p><label>নিজের নোটের জন্য button size</label><input type="range" min="1" max="100" value="50" oninput="document.getElementById('sizeText').textContent=this.value"><p>Selected: <b id="sizeText">50</b></p><p class="small">এই slider শুধু এই ওয়েবপেজে মান দেখায়; Free Fire-এর সেটিংস বদলায় না।</p></div></section>
+<section id="register" class="page"><div class="card"><h2>👤 Demo Registration</h2><input id="username" placeholder="Your name"><input id="email" type="email" placeholder="Email address"><button class="btn" onclick="registerUser()">REGISTER</button><p id="regMessage"></p><p class="small">ডেমো: তথ্য শুধু এই পেজ খোলা থাকা পর্যন্ত থাকবে। বাস্তব অ্যাকাউন্ট তৈরি হয় না; ব্যক্তিগত বা সংবেদনশীল তথ্য দিও না।</p></div></section>
+<section id="admin" class="page"><div class="card"><h2>🛡️ Admin Dashboard Demo</h2><p class="small">এটি কেবল লোকাল ডেমো, সুরক্ষিত Admin Login বা অনলাইন User Database নয়।</p><div class="stat">Demo users: <b id="users">0</b></div><h3>Registered in this session</h3><div id="userList">No users yet</div></div></section>
+</main>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+const samples=[['General',90],['Red Dot',85],['2X Scope',80],['4X Scope',75],['Sniper Scope',50],['Free Look',70]];
+function renderSliders(){const box=document.getElementById('sliders');box.innerHTML='';samples.forEach((s,i)=>{const p=document.createElement('p');p.innerHTML=s[0]+': <b id="v'+i+'">'+s[1]+'</b>';const input=document.createElement('input');input.type='range';input.min=0;input.max=100;input.value=s[1];input.oninput=()=>document.getElementById('v'+i).textContent=input.value;box.append(p,input)})}
+renderSliders();
+let score=0,remaining=30,timer=null;
+function moveTarget(){const t=document.getElementById('target'),a=document.getElementById('arena');t.style.display='block';t.style.left=Math.random()*Math.max(1,a.clientWidth-50)+'px';t.style.top=Math.random()*Math.max(1,a.clientHeight-50)+'px'}
+function startGame(){clearInterval(timer);score=0;remaining=30;document.getElementById('score').textContent=score;document.getElementById('time').textContent=remaining;moveTarget();timer=setInterval(()=>{remaining--;document.getElementById('time').textContent=remaining;if(remaining<=0){clearInterval(timer);document.getElementById('target').style.display='none';alert('Practice finished! Score: '+score)}},1000)}
+function hitTarget(){if(remaining<=0)return;score++;document.getElementById('score').textContent=score;moveTarget()}
+let users=[];
+function registerUser(){const name=document.getElementById('username').value.trim(),mail=document.getElementById('email').value.trim(),msg=document.getElementById('regMessage');if(!name||!mail||!document.getElementById('email').checkValidity()){msg.textContent='সঠিক নাম ও ইমেইল দাও।';return}if(users.some(u=>u.mail===mail)){msg.textContent='এই ইমেইল এই সেশনে আগে দেওয়া হয়েছে।';return}users.push({name,mail});msg.textContent='Demo registration successful!';document.getElementById('username').value='';document.getElementById('email').value='';updateAdmin()}
+function updateAdmin(){document.getElementById('users').textContent=users.length;const list=document.getElementById('userList');list.innerHTML='';if(!users.length){list.textContent='No users yet';return}users.forEach((u,i)=>{const p=document.createElement('p');p.textContent=(i+1)+'. '+u.name+' ('+u.mail+')';list.appendChild(p)})}
+</script>
+</body>
+</html>
